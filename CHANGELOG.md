@@ -4,6 +4,20 @@ All notable changes to J16 Data Lab are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com), and the
 project uses [Semantic Versioning](https://semver.org) (`vMAJOR.MINOR.PATCH`).
 
+## [0.8.1] - 2026-11-29
+
+### Added
+- **Hex Help**: the info button at the right of Hex's toolbar opens a short reference to
+  Go to (hex offset, `#250` / `LBA 250` for a sector, `+` / `-` steps from the cursor),
+  the kinds of Find, the search buttons and the status bar.
+
+### Changed
+- Secure Erase is red and at the right edge of the drive toolbar, apart from the buttons
+  that only read.
+- Read test's graph: the speed line is green, and the unit sits in front of the top
+  number of the scale.
+- Artefact Analyzer's source takes the width it needs instead of the whole page.
+
 ## [0.8.0] - 2026-11-28
 
 ### Upgrade note
