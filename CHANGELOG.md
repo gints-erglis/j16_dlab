@@ -4,6 +4,58 @@ All notable changes to J16 Data Lab are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com), and the
 project uses [Semantic Versioning](https://semver.org) (`vMAJOR.MINOR.PATCH`).
 
+## [0.8.0] - 2026-11-28
+
+### Upgrade note
+- **Mount Protection changes Windows settings for the whole computer** (SAN policy,
+  automount, USB write protection) and they stay set, also after a restart, until it is
+  switched off. While it is on, nothing can be written to a USB disk. Switch it off in
+  *Tools > Mount Protection* before uninstalling.
+- The v0.7.0 plugins work with this version. Only JPEG Repair has a new version (0.3.1).
+
+### Added
+- **Tools > Artefact Analyzer**: what a Windows computer remembers about its users, read
+  from a partition, an image, a folder of copied files or a single registry hive, without
+  mounting or writing anything. Profiles with last logon and logoff; Microsoft, OneDrive,
+  Office, Outlook and local accounts (with password hints); browser accounts and the user
+  names saved for sites (not the passwords); OneDrive, Google Drive, Dropbox, iCloud,
+  iPhone backups, File History, the Recycle Bin and shadow copies; folders opened in
+  Explorer (ShellBags), USB devices, recent files, BitLocker and disks from the event
+  logs. Each finding says where it was found and whether it is a stored value or a
+  conclusion. *Export report..* writes one HTML file.
+- **Read test**: a disk or a partition read end to end, from the drive toolbar or a
+  partition's menu. A speed graph (dips are weak or remapped zones, read errors red dots),
+  strips of the slowest read and of what the bytes are (zeros to near-random), and a list
+  of errors and reads of 500 ms or more with their LBA, each opening the place in Hex.
+  While it runs it holds the disk, as a case does, so the timing is the disk's own.
+- **Tools > Mount Protection**: Windows stops mounting the disks attached afterwards. *ON*
+  sets the SAN policy to Offline All, turns automount off, turns USB write protection on
+  and makes Windows forget the drive letters of disks not attached; *OFF* puts back what
+  the computer had before. It protects a disk attached **after** it is turned on, and is
+  software, not a hardware write blocker.
+- **Secure Erase** on the drive toolbar, for a disk that is not the system disk: zeros,
+  FF or each sector's own LBA, an optional read-back, and a list of every sector that
+  could not be overwritten. On an SSD or a flash card it is NIST SP 800-88 *Clear*, not
+  *Purge*.
+
+### Changed
+- **Find in Hex pauses after the first hits** (5, set in *View > Preferences > Hex*, or
+  *Never*); play finds as many more, the down arrow past the last hit finds the next one,
+  pause holds a search without losing its hits, and play searches from the cursor if it
+  was moved further on. No more stop at 1000 hits: all are counted, the first 100 000 kept.
+- Hex's status bar shows the search's progress and speed at the right, and the LBA and
+  byte offset from the start of the disk as plain numbers; the partition and file-system
+  names are gone from it. Other Find hits are in a sand colour, the current one in the
+  accent colour. The Hex refresh button is gone.
+- The Tools menu is in groups; Preferences has its sections as tabs down the left.
+
+### Fixed
+- **JPEG Repair 0.3.1: a photo that has lost its first two bytes is no longer shown as its
+  thumbnail.** A file whose start-of-image marker (FF D8) is gone, but whose header is
+  intact, was decoded from the EXIF thumbnail's FF D8 and called whole at 160 x 120. Now
+  the photo itself is decoded, the verdict says the marker is missing, and *Save
+  repaired..* writes the whole picture.
+
 ## [0.7.0] - 2026-11-20
 
 ### Upgrade note
