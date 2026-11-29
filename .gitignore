@@ -4,3 +4,6 @@ releases/
 *.zip
 *.exe
 .idea
+
+# MkDocs build output
+site/

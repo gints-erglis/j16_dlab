@@ -4,6 +4,8 @@ A Windows forensics and data-recovery workbench: image and scan drives, recover
 files from damaged/deleted filesystems, inspect disk and file structures, read
 S.M.A.R.T. health, and reassemble fragmented video - extensible through plugins.
 
+**Documentation:** <https://gints-erglis.github.io/j16_dlab/> (sources in [`docs/`](docs/)).
+
 ## Download
 
 Take the newest version from the **Releases** page (the same files are in

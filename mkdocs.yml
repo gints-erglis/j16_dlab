@@ -1,0 +1,51 @@
+site_name: J16 Data Lab
+site_description: Forensic data recovery for Windows - user documentation
+site_author: Trivik
+site_url: https://gints-erglis.github.io/j16_dlab/
+repo_url: https://github.com/gints-erglis/j16_dlab
+repo_name: j16_dlab
+edit_uri: ""
+copyright: Copyright &copy; Trivik
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: blue grey
+      accent: blue
+      toggle:
+        icon: material/weather-night
+        name: Dark theme
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue grey
+      accent: blue
+      toggle:
+        icon: material/weather-sunny
+        name: Light theme
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.keys
+
+nav:
+  - Home: index.md
+  - Hex: hex.md
+  - Tools:
+      - Mount Protection: tools/mount-protection.md
+  - Changelog: https://github.com/gints-erglis/j16_dlab/blob/main/CHANGELOG.md
