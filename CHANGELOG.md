@@ -4,6 +4,28 @@ All notable changes to J16 Data Lab are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com), and the
 project uses [Semantic Versioning](https://semver.org) (`vMAJOR.MINOR.PATCH`).
 
+## [0.9.0] - 2026-11-30
+
+### Added
+- **Disk test** replaces Read test on the drive toolbar: several tests of one disk, each run
+  a row in *Runs* in its own colour, shown or hidden on one chart; *Save* writes every run;
+  **Disk Test Help** explains each test. A partition's *Read test* opens the read-only tests.
+- **Sequential read**: the v0.8.0 read test under its new name.
+- **Random access**: 4 KiB reads at random places for 30 s; access time, IOPS, a dot chart
+  and a histogram; reads of 100 ms or more listed. Read-only.
+- **Burst rate**: one place re-read from the disk's cache; what the link carries (USB 2.0,
+  SATA 1.5 Gb/s and so on) and the least time a full image can take. Read-only.
+- **Capacity check** for fake cards and disks: quick (1 MiB at up to 250 places, put back
+  afterwards) and full (every sector written and read back; ERASE typed first).
+- **Sequential write**: every write timed; where a disk's SLC/DRAM cache ends, with the
+  speed before and after; stalls listed. ERASE typed first.
+- **SMR check** (experimental): random 4 KiB writes in the first 64 GiB for 5 minutes,
+  weighed with the makers' SMR model lists and TRIM on a rotating disk. ERASE typed first.
+
+### Safety
+- Tests that write run only on a whole physical disk that is not the system disk, ask
+  first (Cancel by default), and hold the disk so nothing else reads it meanwhile.
+
 ## [0.8.1] - 2026-11-29
 
 ### Added
