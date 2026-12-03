@@ -4,6 +4,21 @@ All notable changes to J16 Data Lab are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com), and the
 project uses [Semantic Versioning](https://semver.org) (`vMAJOR.MINOR.PATCH`).
 
+## [0.9.1] - 2026-12-04
+
+### Fixed
+- Hex search on a disk over 32 GB: the 2nd and later hits, and Go to, land on screen.
+- The mouse wheel in Hex scrolls 3 rows on every disk.
+- USB sticks and memory cards say SMART support: No; the SMART button only for drives
+  that have SMART (not sticks, cards, images or virtual disks).
+
+### Changed
+- Structure colours: only the selected fields are coloured in the hex viewers, each in its
+  chip's colour; Ctrl/Shift+click for more than one. The show/hide colours button is gone.
+
+### Added
+- Preferences > Hex: read the disk only when the scroll bar stops (off by default).
+
 ## [0.9.0] - 2026-11-30
 
 ### Added
