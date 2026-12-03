@@ -26,6 +26,14 @@ project uses [Semantic Versioning](https://semver.org) (`vMAJOR.MINOR.PATCH`).
 - Tests that write run only on a whole physical disk that is not the system disk, ask
   first (Cancel by default), and hold the disk so nothing else reads it meanwhile.
 
+### Changed
+- Menus: View removed; Preferences under File, Manage Plugins at the end of Tools.
+- The bottom panel (Log, Tasks) collapses to its tab bar.
+- A mask with a spinner over the drive list while it scans.
+- Drive letters as badges on the drive and partition cards.
+- New logo and icon; smaller window buttons; quieter Log and status bar; About's legal
+  notice in a scrolling box; one button style in every dialog.
+
 ## [0.8.1] - 2026-11-29
 
 ### Added
