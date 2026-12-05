@@ -4,6 +4,41 @@ All notable changes to J16 Data Lab are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com), and the
 project uses [Semantic Versioning](https://semver.org) (`vMAJOR.MINOR.PATCH`).
 
+## [0.9.2] - 2026-12-05
+
+### Added
+- Plugins can show the same help window as the application's views (plugin API 1.12).
+
+### Changed
+- A plugin made for an older application version installs; one that needs a newer
+  application is refused with "update J16 Data Lab first".
+- Buttons that open a menu show a chevron after their label.
+
+## [JPEG Repair 0.4.0] - 2026-12-05
+
+Plugin update; requires J16 Data Lab 0.9.2.
+
+### Added
+- Repair finds single flipped bits and puts them back; each is listed with its byte and bit.
+- Exif tab: every EXIF field with its place in the file, and the camera's thumbnail.
+- Cuts the camera made before writing a whole file are found, with what proves it
+  (one pixel line, off the block grid, also in the EXIF thumbnail).
+- Save repaired: JPEG or PNG, the picture alone, or (expert) with a marked copy or a mask and
+  a report; bits only put back are saved as the file itself.
+
+- Help (the toolbar's i button): what the view shows and what its words mean.
+- Missing data stays black and is named (rows, pixel rows, about how much data);
+  Fill gaps interpolates it instead.
+
+### Changed
+- Hex shows the bytes on its own background, no longer tinted.
+- Repaired MCUs are unchanged, substituted, guessed or lost.
+- The Info tab is in sections (File, Repair, Defects, Notes); the facts are a table.
+
+### Fixed
+- A block missing in the middle no longer leaves a repeated band below it.
+- A picture whose end is missing is kept as the file has it, the bottom black and named.
+
 ## [0.9.1] - 2026-12-04
 
 ### Fixed
