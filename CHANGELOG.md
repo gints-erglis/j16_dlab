@@ -4,6 +4,34 @@ All notable changes to J16 Data Lab are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com), and the
 project uses [Semantic Versioning](https://semver.org) (`vMAJOR.MINOR.PATCH`).
 
+## [0.10.0] - 2026-12-16
+
+### Added
+- **Partitions tab** (the Drive view's Partitions button): the MBR or GPT as written on the
+  disk, both GPT copies, gaps, space past the end of the disk, and what each partition holds.
+  A file system with no table entry is found and listed ("found, no table entry").
+- Health checks of the table: protective MBR, GPT CRCs and backup, disk size, overlap,
+  alignment, file system size, missing entries, unused space, GUIDs shared with another disk.
+- Boot checks: the EFI partition and its loaders, the fallback loader, the Windows BCD
+  (0xc000000e after a clone), GRUB's search UUID (grub rescue>), Legacy boot, and the storage
+  drivers in Windows' registry (0x7B after SATA to NVMe or RAID/VMD to AHCI).
+- Repair (only what the checks found wrong): backup GPT from the primary (also grown to a
+  larger disk), primary from the backup, protective MBR, the old GUIDs / MBR signature for
+  the BCD, a fallback loader in the EFI partition; a lost entry given back. Save and Restore
+  of the whole table. Each write asks first, keeps an undo file and is read back.
+- Partitions Help (the i button).
+- LVM: Open LVM volumes on an LVM2 partition opens each logical volume (linear or striped,
+  across disks) as a disk; its Disk tab shows the physical and logical volumes and the
+  metadata history. Close volume closes it.
+- Artefact Analyzer reads Linux systems (accounts, logons, networks, disks and USB devices,
+  browsers, recent files, shell history, Trash) and boot partitions (EFI and /boot: loaders,
+  BCD entries, kernels, GRUB's menu).
+
+### Changed
+- Partition cards show the file system (Ext4, FAT32, LVM) where there is no label, always in
+  the same place.
+- Image files and virtual disks get their partitions from the table on them.
+
 ## [0.9.2] - 2026-12-05
 
 ### Added
@@ -13,6 +41,7 @@ project uses [Semantic Versioning](https://semver.org) (`vMAJOR.MINOR.PATCH`).
 - A plugin made for an older application version installs; one that needs a newer
   application is refused with "update J16 Data Lab first".
 - Buttons that open a menu show a chevron after their label.
+- Number fields can have − and + at their sides (a stepper).
 
 ## [JPEG Repair 0.4.0] - 2026-12-05
 
@@ -29,14 +58,19 @@ Plugin update; requires J16 Data Lab 0.9.2.
 - Help (the toolbar's i button): what the view shows and what its words mean.
 - Missing data stays black and is named (rows, pixel rows, about how much data);
   Fill gaps interpolates it instead.
+- Tools tab: set where the picture breaks, shift what follows it and set its colour by hand;
+  the repair runs again and the report says what was set by hand.
 
 ### Changed
 - Hex shows the bytes on its own background, no longer tinted.
 - Repaired MCUs are unchanged, substituted, guessed or lost.
 - The Info tab is in sections (File, Repair, Defects, Notes); the facts are a table.
+- The Exif tab scrolls; the thumbnail is shown pixel for pixel.
+- Opening files selects the first one opened.
 
 ### Fixed
-- A block missing in the middle no longer leaves a repeated band below it.
+- A block missing in the middle no longer leaves a repeated or sideways-shifted band;
+  the colour below it may be off and the repair says so.
 - A picture whose end is missing is kept as the file has it, the bottom black and named.
 
 ## [0.9.1] - 2026-12-04
