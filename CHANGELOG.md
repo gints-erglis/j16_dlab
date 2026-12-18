@@ -4,6 +4,33 @@ All notable changes to J16 Data Lab are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com), and the
 project uses [Semantic Versioning](https://semver.org) (`vMAJOR.MINOR.PATCH`).
 
+## [0.11.0] - 2026-12-18
+
+### Added
+- Terminal (built-in plugin): a classic terminal for a drive's serial diagnostic port; control
+  keys (Ctrl+A, Ctrl+Z…) go to the drive; Settings: port, speed, what Enter sends, local echo,
+  font size, colours.
+- Terminal scripts in folders; bundled ones read-only (Copy to my scripts), View shows a
+  script; a failed step is a red Log line.
+- Terminal Capture (to a file) and Y-Modem Receive; the terminal's notes go to the Log.
+- The drive list is read again after the terminal switches a drive offline or back
+  (plugin API 1.13).
+- Partitions: the first read error stops the read and asks whether to go on; a red
+  "<disk> - Read error (LBA …)" Log line, "Partition data" in the Table, Repair off for a disk
+  with bad sectors.
+
+### Changed
+- A started copy asks Continue (skip what was tried) or Repeat.
+- Copy and scan do not run at the same time.
+- Lock Source is red and reads Unlock Source while locked.
+- Scans read the case's copy where the source fails; a failed read no longer marks a good
+  range bad.
+- Sector map auto scroll follows the sector being read and stays on when scrolling.
+- A disk that does not answer no longer holds up the drive list; it is listed as Not
+  responding and cannot be opened until it answers.
+- Partitions: no false protective-MBR warning for a maximum-size 0xEE entry; shorter EFI
+  findings; tables without their own scroll bar.
+
 ## [0.10.0] - 2026-12-16
 
 ### Added
