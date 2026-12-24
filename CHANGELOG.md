@@ -4,6 +4,20 @@ All notable changes to J16 Data Lab are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com), and the
 project uses [Semantic Versioning](https://semver.org) (`vMAJOR.MINOR.PATCH`).
 
+## [0.11.1] - 2026-12-24
+
+### Fixed
+- A disk that disconnects while it is read or written is no longer taken for bad sectors:
+  Disk tests, Quick scan, Full scan and Secure Erase stop there, mark nothing, and log a red
+  "Disconnected at LBA …" line.
+- Copy and Submap copy stop when the source disconnects and continue once it is back
+  (matched by serial, also at another disk number).
+- SMART no longer runs PowerShell: temperature, hours, cycles and wear come from the disk
+  (NVMe health log, ATA device statistics, the driver's temperature); a running self-test
+  is polled for its progress only. An NVMe critical warning marks the disk Critical.
+- Mount Protection reads and sets the SAN policy through the Storage API directly, not
+  PowerShell.
+
 ## [0.11.0] - 2026-12-18
 
 ### Added
