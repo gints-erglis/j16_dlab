@@ -1,27 +1,17 @@
 # J16 Data Lab
 
-A Windows workbench for forensic data recovery: image and scan drives, recover files from
-damaged or deleted filesystems, inspect disk and file structures, read S.M.A.R.T. health,
-and work through it all in cases. Plugins add heavier recovery tools.
+J16 Data Lab is a Windows workbench for forensic data recovery. It images and scans drives,
+recovers files from damaged or deleted filesystems, and shows what is on a disk down to the
+byte.
 
-## Install
+- **Imaging and scanning**: copy a drive to an image or another drive, find filesystems and
+  files on it, and put fragmented ZIP, MP4 and JPEG files back together.
+- **Cases**: keep a source, its copy and everything found on it in one place.
+- **Inspection**: read a disk, a partition or a file as bytes and as a structure.
+- **Disk health**: S.M.A.R.T., speed and capacity tests, and checks of the partition table and
+  of what the disk boots from.
+- **Artefacts**: see what a Windows or Linux computer recorded about its users and devices.
+- **Plugins**: heavier recovery tools for video, damaged JPEG photographs, raw NAND dumps and
+  disk arrays.
 
-1. Download the newest version from the
-   [Releases](https://github.com/gints-erglis/j16_dlab/releases) page:
-    - `J16_DataLab-v<version>-setup.exe`, the installer, or
-    - `J16_DataLab-v<version>-win64.zip`, the portable build: unzip anywhere and run.
-2. Start **J16 Data Lab**. Reading physical drives needs administrator rights, so it asks
-   for them on start.
-
-The application checks for a newer release on its own (**Help ▸ About**; turn it off in
-**View ▸ Preferences ▸ Updates**). It sends nothing about the computer or its cases.
-
-## Where to start
-
-| You want to | Read |
-|---|---|
-| Find bytes, go to a sector or an offset | [Hex](hex.md) |
-| Attach evidence without Windows mounting it | [Mount Protection](tools/mount-protection.md) |
-| See what changed in a version | [Changelog](https://github.com/gints-erglis/j16_dlab/blob/main/CHANGELOG.md) |
-
-Each tab's ⓘ button gives a short reference inside the application; these pages say more.
+New here? Start with [Install](get-started/install.md).

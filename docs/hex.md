@@ -52,7 +52,7 @@ So a search **pauses after 5 hits**:
 To search from somewhere else, put the cursor further on while the search is paused:
 **Play** then searches from the cursor instead of where the search stopped.
 
-How many hits before it pauses is set in **View ▸ Preferences ▸ Hex** (1 to 100, or
+How many hits before it pauses is set in **File ▸ Preferences ▸ Hex** (1 to 100, or
 *Never*). There is no limit on hits: all are counted, and the arrows step through the first
 100 000.
 

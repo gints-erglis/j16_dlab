@@ -24,7 +24,7 @@ What changed in each version, and what to read before upgrading, is in
    so it asks for them on start. The Timeline Viewer does not.
 
 The application checks for a newer release on its own (**Help > About**, or turn it off
-in **View > Preferences > Updates**). It sends nothing about the computer or its cases.
+in **File > Preferences > Updates**). It sends nothing about the computer or its cases.
 
 ## Features
 
@@ -52,7 +52,7 @@ in **View > Preferences > Updates**). It sends nothing about the computer or its
 
 ## Plugins
 
-Installed from **View > Plugins > Install...**. Each is licensed per computer: without a
+Installed from **Tools > Manage Plugins...**. Each is licensed per computer: without a
 licence file its view shows the computer's code, which gives the licence file on the
 licence's downloads page. The check runs on the computer; nothing is sent.
 
